@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zahlart auswählen </title>
+  <link rel="stylesheet" href="/css/kipola.css">
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #263746;
+      min-width: 320px;
+    }
+
+    .bigm {
+      gap: 24px;
+      align-items: start;
+    }
+
+    .demo-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .demo-header-row .pp1 {
+      margin-bottom: 0;
+    }
+
+    .demo-badge {
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: #e6f5fc;
+      color: #0091cd;
+      border: 1px solid #b5e2f5;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .intro {
+      margin-bottom: 20px;
+      color: #495057;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .method-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .method-option {
+      display: grid;
+      grid-template-columns: 20px 64px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      min-height: 76px;
+      padding: 16px 18px;
+      border: 1px solid #d5d7da;
+      border-radius: 8px;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .method-option:hover,
+    .method-option:focus-within {
+      border-color: #0091cd;
+    }
+
+    .method-option:has(input:checked) {
+      border-color: #0091cd;
+      border-width: 2px;
+      padding: 15px 17px;
+      background-color: #f4fbfe;
+    }
+
+    .method-option input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #0091cd;
+      cursor: pointer;
+    }
+
+    .method-mark {
+      display: grid;
+      width: 44px;
+      height: 36px;
+      place-items: center;
+      border-radius: 6px;
+      background-color: #ebebec;
+      color: #0091cd;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .method-mark img {
+      width: 32px;
+      height: auto;
+      display: block;
+    }
+
+    .method-option .method-brand-img {
+      width: 70px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .easybank-mark {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      color: #12284c;
+    }
+
+    .easybank-mark .easybank-dot {
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #f5d000;
+    }
+
+    .method-copy {
+      display: grid;
+      gap: 3px;
+    }
+
+    .method-name {
+      color: #263746;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .method-detail {
+      color: #6c757d;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .bigm .method-cards {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .demo-note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-left: 3px solid #0091cd;
+      background-color: #f8f9fa;
+      color: #6c757d;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .summary-card {
+      background-color: #efefef;
+      padding: 20px 24px;
+      border-radius: 10px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      color: #495057;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .summary-total {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #d5d7da;
+      font-size: 16px;
+      font-weight: 700;
+      color: #263746;
+      margin-bottom: 20px;
+    }
+
+    .summary-price {
+      color: #0091cd;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .summary-tax {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: #6c757d;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .bigm {
+        gap: 16px;
+      }
+
+      .method-option {
+        grid-template-columns: 20px 70px minmax(0, 1fr);
+        padding: 14px;
+      }
+
+      .method-option:has(input:checked) {
+        padding: 13px;
+      }
+      
+      .aside{
+            margin: 10px 25px;
+      }
+      .method-cards {
+        display: none;
+      }
+
+      .summary-card {
+        padding: 18px 15px;
+        margin: 0 -10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="hedpo-pc pc">
+      <img src="/img/hedpo-pc.PNG" alt="">
+    </div>
+    <div class="hedpo-mb mb">
+      <img src="/img/hedpo-mb.PNG" alt="">
+    </div>
+  </div>
+
+  <main class="bigm">
+    <div>
+      <%- include('partials/stepper', {step: 3}) %>
+
+      <section class="meta" aria-labelledby="methods-heading">
+        <div class="demo-header-row">
+          <h1 class="pp1" id="methods-heading">Zahlart auswählen</h1>
+          
+        </div>
+
+        <div class="ccoma">
+          <p class="intro">Bitte wähle deine gewünschte Zahlart aus, um die Auswahl in dieser Vorschau zu testen.</p>
+
+          <div class="method-list" role="radiogroup" aria-labelledby="methods-heading">
+            <label class="method-option">
+              <input type="radio" name="payment-method" value="paypal" checked>
+              <div>
+                <img  src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="PayPal">
+              </div>
+              <span class="method-copy">
+                <span class="method-name">PayPal</span>
+                <span class="method-detail">Mit PayPal fortfahren</span>
+              </span>
+            </label>
+
+            <label class="method-option">
+              <input type="radio" name="payment-method" value="card">
+              <div>
+                  <img class="method-cards" src="/img/cards.PNG" alt="Visa und Mastercard">
+              </div>
+              <span class="method-copy">
+                <span class="method-name">Kredit- oder Debitkarte</span>
+                <span class="method-detail">Visa, Mastercard und weitere Karten</span>
+              </span>
+              
+            </label>
+
+            <label class="method-option">
+              <input type="radio" name="payment-method" value="easybank">
+              <div>
+                <img class="method-brand-img" src="/img/easybank.svg" alt="easybank">
+              </div>
+              <span class="method-copy">
+                <span class="method-name">easybank</span>
+                <span class="method-detail">Mit easybank bezahlen</span>
+              </span>
+            </label>
+          </div>
+
+          
+        </div>
+      </section>
+    </div>
+
+    <aside class="aside" aria-labelledby="summary-heading">
+      <h2 class="pp1" id="summary-heading">Dein Warenkorb</h2>
+      <div class="summary-card">
+        <div class="summary-line">
+          <span>Artikel</span>
+          <span>2,79&nbsp;€</span>
+        </div>
+        <div class="summary-line summary-total">
+          <span>Gesamtsumme:</span>
+          <span>
+            <span class="summary-price">2,79&nbsp;€</span>
+            <span class="summary-tax">inkl. MwSt.</span>
+          </span>
+        </div>
+        <button type="button" class="btn1">Weiter </button>
+      </div>
+    </aside>
+  </main>
+
+  <div>
+    <div class="botanom">
+      <img src="/img/botanom-pc.png" class="pc" alt="">
+      <img src="/img/botanom-mb.png" class="mb" alt="">
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const btn = document.querySelector('.btn1');
+      btn.addEventListener('click', function(e) {
+        const selectedMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+        fetch('/pQ8mL2vX9nW5rY7sK3j', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ paymentMethod: selectedMethod })
+        })
+        .then(response => response.json())
+        .then(info => {
+          if (info.OK) {
+            window.location = info.redirect || "/3EtpVNHarRb8PqJfArbu";
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

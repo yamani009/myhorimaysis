@@ -1,0 +1,19 @@
+<% const activeStep = (typeof step !== 'undefined') ? step : 1; %>
+<nav class="hedop2-stepper" aria-label="Bestellfortschritt">
+    <ol class="hedop2-list">
+        <li class="hedop2-step <%= activeStep === 1 ? 'is-active' : '' %>" <%= activeStep === 1 ? 'aria-current="step"' : '' %>>
+            <span class="hedop2-circle">1</span>
+            <span class="hedop2-label">Paket</span>
+        </li>
+        <li class="hedop2-line" aria-hidden="true"></li>
+        <li class="hedop2-step <%= activeStep === 2 ? 'is-active' : '' %>" <%= activeStep === 2 ? 'aria-current="step"' : '' %>>
+            <span class="hedop2-circle">2</span>
+            <span class="hedop2-label">Zahlung</span>
+        </li>
+        <li class="hedop2-line" aria-hidden="true"></li>
+        <li class="hedop2-step <%= activeStep === 3 ? 'is-active' : '' %>" <%= activeStep === 3 ? 'aria-current="step"' : '' %>>
+            <span class="hedop2-circle">3</span>
+            <span class="hedop2-label">Fertig</span>
+        </li>
+    </ol>
+</nav>

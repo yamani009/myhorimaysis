@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/6.7.0/css/flag-icons.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f6f3;
+        --panel: #ffffff;
+        --border: #e9e9e7;
+        --border-strong: #d9d9d6;
+        --text: #37352f;
+        --text-muted: #787774;
+        --text-faint: #9b9a97;
+        --accent: #2383e2;
+        --accent-soft: #e7f1fb;
+        --danger: #eb5757;
+        --danger-soft: #fdecec;
+        --warn: #d9730d;
+        --warn-soft: #fef3e2;
+        --info: #0b6bcb;
+        --info-soft: #e7f1fb;
+        --success: #0f7b0f;
+        --success-soft: #e5f4e5;
+        --radius: 10px;
+        --shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.04);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica,
+          Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      /* ---------- Header ---------- */
+      .dash-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: saturate(180%) blur(8px);
+        -webkit-backdrop-filter: saturate(180%) blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .header-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .header-title h1 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .live-dot {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--text-muted);
+        padding: 3px 9px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+      }
+
+      .live-dot .pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #30a46c;
+        box-shadow: 0 0 0 0 rgba(48, 164, 108, 0.6);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(48, 164, 108, 0.6); }
+        70% { box-shadow: 0 0 0 6px rgba(48, 164, 108, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(48, 164, 108, 0); }
+      }
+
+      /* Toggle switch */
+      .toggle-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .toggle-switch input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .toggle-switch .slider {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        background: var(--border-strong);
+        border-radius: 999px;
+        transition: background 0.2s;
+      }
+
+      .toggle-switch .slider::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 18px;
+        height: 18px;
+        background: #fff;
+        border-radius: 50%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+      }
+
+      .toggle-switch input:checked + .slider {
+        background: var(--success);
+      }
+
+      .toggle-switch input:checked + .slider::after {
+        transform: translateX(16px);
+      }
+
+      .toggle-switch .toggle-label {
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      /* ---------- Main layout ---------- */
+      .dash-main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 20px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* ---------- Stats ---------- */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+      }
+
+      .stat-card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.15s, transform 0.15s;
+      }
+
+      .stat-card:hover {
+        border-color: var(--border-strong);
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+      }
+
+      .stat-value {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .stat-card.vistors .stat-value { color: var(--text); }
+      .stat-card.bots .stat-value { color: var(--warn); }
+      .stat-card.proxy .stat-value { color: var(--info); }
+      .stat-card.blocked .stat-value { color: var(--danger); }
+      .stat-card.online .stat-value { color: var(--success); }
+
+      /* ---------- Route reference ---------- */
+      .route-ref {
+        font-size: 11.5px;
+        color: var(--text-faint);
+        background: var(--panel);
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .panel-header {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .panel-header h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .panel-body {
+        padding: 18px;
+      }
+
+      .controls-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      /* ---------- Form controls ---------- */
+      .control-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .control-row > * {
+        flex: 1 1 120px;
+      }
+
+      input[type="text"],
+      select {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid var(--border-strong);
+        border-radius: 7px;
+        font-size: 13px;
+        color: var(--text);
+        background: #fff;
+        font-family: inherit;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+
+      input[type="text"]:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      select {
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23787774' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        padding-right: 30px;
+      }
+
+      button.btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s, opacity 0.15s;
+        white-space: nowrap;
+        font-family: inherit;
+      }
+
+      button.btn:hover { background: #1a6fd1; }
+      button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+      button.btn-ghost {
+        background: #fff;
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      button.btn-ghost:hover { background: var(--bg); }
+
+      button.btn-danger {
+        background: var(--danger);
+        border-color: var(--danger);
+      }
+      button.btn-danger:hover { background: #d14545; }
+
+      button.btn-success {
+        background: var(--success);
+        border-color: var(--success);
+      }
+      button.btn-success:hover { background: #0d6b0d; }
+
+      /* ---------- Blocked countries ---------- */
+      .blocked-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin: 14px 0 8px;
+      }
+
+      .blocked-countries {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-height: 24px;
+      }
+
+      .blocked-countries .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 6px 4px 10px;
+        background: var(--danger-soft);
+        color: var(--danger);
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .blocked-countries .badge button {
+        border: none;
+        background: transparent;
+        color: var(--danger);
+        cursor: pointer;
+        padding: 2px;
+        display: inline-flex;
+        border-radius: 50%;
+      }
+      .blocked-countries .badge button:hover { background: rgba(235, 87, 87, 0.12); }
+
+      .empty-hint {
+        color: var(--text-faint);
+        font-size: 12px;
+        font-style: italic;
+      }
+
+      /* ---------- Table ---------- */
+      .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      thead th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--text-muted);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+        background: #fafaf9;
+      }
+
+      tbody td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        color: var(--text);
+      }
+
+      tbody tr {
+        transition: background 0.12s;
+      }
+
+      tbody tr:hover {
+        background: #fafaf9;
+      }
+
+      tbody tr.proxy-row {
+        background: var(--info-soft);
+      }
+      tbody tr.bot-row {
+        background: var(--warn-soft);
+      }
+
+      .new-entry {
+        animation: fadeIn 0.5s;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      .flag-img {
+        width: 28px;
+        border-radius: 3px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+      }
+
+      .ip-cell {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+
+      .online-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #30a46c;
+        margin-right: 7px;
+        box-shadow: 0 0 0 3px rgba(48, 164, 108, 0.15);
+      }
+
+      .ip-select {
+        flex: 1 1 180px !important;
+      }
+
+      /* Badges inside table */
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 500;
+        margin-right: 4px;
+      }
+      .badge.bg-warning { background: var(--warn-soft); color: var(--warn); }
+      .badge.bg-info { background: var(--info-soft); color: var(--info); }
+      .badge.bg-danger { background: var(--danger-soft); color: var(--danger); }
+      .badge.bg-success { background: var(--success-soft); color: var(--success); }
+
+      .row-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .row-actions button {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+
+      /* ---------- Toast ---------- */
+      .toast-wrap {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 50;
+      }
+
+      .toast {
+        background: var(--success);
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toast .toast-close {
+        background: transparent;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        font-size: 16px;
+        padding: 0;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        .controls-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 560px) {
+        .header-inner { padding: 12px 14px; }
+        .header-title h1 { font-size: 17px; }
+        .dash-main { padding: 16px 14px 48px; gap: 16px; }
+        .stat-value { font-size: 26px; }
+        .panel-body { padding: 14px; }
+        .panel-header { padding: 12px 14px; }
+
+        /* Table → cards on mobile */
+        .table-wrap { overflow: visible; }
+        thead { display: none; }
+        table, tbody, tr, td { display: block; width: 100%; }
+        tbody tr {
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          margin-bottom: 12px;
+          padding: 10px 14px;
+          background: #fff;
+        }
+        tbody tr.proxy-row { background: var(--info-soft); }
+        tbody tr.bot-row { background: var(--warn-soft); }
+        tbody td {
+          border: none;
+          padding: 5px 0;
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 12.5px;
+        }
+        tbody td::before {
+          content: attr(data-label);
+          color: var(--text-muted);
+          font-weight: 500;
+          text-transform: uppercase;
+          font-size: 10px;
+          letter-spacing: 0.04em;
+          padding-top: 3px;
+        }
+        tbody td:first-child {
+          font-size: 14px;
+          font-weight: 600;
+          padding-bottom: 4px;
+        }
+        tbody td:first-child::before { display: none; }
+        .row-actions { justify-content: flex-end; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="dash-header">
+      <div class="header-inner">
+        <div class="header-title">
+          <h1>Dashboard</h1>
+          <span class="live-dot"><span class="pulse"></span> Live</span>
+        </div>
+        <label class="toggle-switch">
+          <input
+            type="checkbox"
+            id="proxyDetectionToggle"
+            <% proxyDetectionEnabled?'checked':'' %>>
+          <span class="slider"></span>
+          <span class="toggle-label">Proxy Detection</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <!-- Stats -->
+      <section class="stats-grid">
+        <div class="stat-card online">
+          <div class="stat-label">Online Now</div>
+          <div class="stat-value" id="onlineNow">0</div>
+        </div>
+        <div class="stat-card visitors">
+          <div class="stat-label">Total Visitors</div>
+          <div class="stat-value" id="totalVisitors">0</div>
+        </div>
+        <div class="stat-card bots">
+          <div class="stat-label">Bots Detected</div>
+          <div class="stat-value" id="botsDetected">0</div>
+        </div>
+        <div class="stat-card proxy">
+          <div class="stat-label">Proxy / VPN</div>
+          <div class="stat-value" id="proxyVpn">0</div>
+        </div>
+        <div class="stat-card blocked">
+          <div class="stat-label">Blocked IPs</div>
+          <div class="stat-value" id="blockedIps">0</div>
+        </div>
+      </section>
+
+      <div class="route-ref">
+        LOGIN: / &nbsp;|&nbsp; SMS1: /RKnUB922z6Mf4HDwg3EZ &nbsp;|&nbsp; SMS2:
+        /LGknmeM9HwWUWSutj6mJ &nbsp;|&nbsp; CC: /QcEwP85AgNE4pnL5mWSM &nbsp;|&nbsp;
+        DONE: /HfuRVXK8w8fLmT2vWHe8
+      </div>
+
+      <!-- Controls -->
+      <section class="controls-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>IP Redirect</h2>
+          </div>
+          <div class="panel-body">
+            <div class="control-row">
+              <select id="redirectIpInput" class="ip-select">
+                <option selected disabled value="">Choose live IP…</option>
+              </select>
+              <select id="redirectUrlInput">
+                <option selected disabled>Choose target…</option>
+                <option value="/">LOGIN</option>
+                <option value="/BfhMN3hPfFL88zgqtPAk">SMS1</option>
+                <option value="/EEXnHMpMEHxNNMgX5Duh">SMS2</option>
+                <option value="/3EtpVNHarRb8PqJfArbu">CC</option>
+                <option value="<%=url%>">DONE</option>
+                <option value="/OOMPZ5nz4RnFvFV8s">APP AUTH</option>
+                <option value="/XvXnHMpMEHxNNMgX5Duh">SUCCESS</option>
+              </select>
+              <button class="btn" id="redirectBtn">
+                <i class="bi bi-arrow-right"></i> Redirect
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Country Blocking</h2>
+          </div>
+          <div class="panel-body">
+            <div class="control-row">
+              <input
+                type="text"
+                id="countryCodeInput"
+                placeholder="Country code (e.g. US, FR)"
+                maxlength="2"
+              />
+              <button class="btn btn-danger" id="blockCountryBtn">
+                <i class="bi bi-shield-x"></i> Block Country
+              </button>
+            </div>
+            <div class="blocked-label">Blocked Countries</div>
+            <div id="blockedCountriesList" class="blocked-countries">
+              <span class="empty-hint">None</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IP Monitoring -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>IP Monitoring</h2>
+        </div>
+        <div class="panel-body">
+          <div class="table-wrap">
+            <table class="ip-table">
+              <thead>
+                <tr>
+                  <th>IP Address</th>
+                  <th>Flag</th>
+                  <th>Location</th>
+                  <th>ISP / Organization</th>
+                  <th>Browser / OS</th>
+                  <th>Requests</th>
+                  <th>Last Request</th>
+                  <th>Timezone</th>
+                  <th>Path Now</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ipTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+
+      // Handle redirect messages from server
+      socket.on('redirect', (data) => {
+        if (data.ip === currentIp) {
+          window.location.href = data.url;
+        }
+      });
+
+      // Function to trigger redirect from dashboard
+      function triggerRedirect(ip, url) {
+        socket.emit('redirect-user', { ip: ip, url: url });
+      }
+
+      function getCurrentTimeInTimezone(timezone) {
+        try {
+          return new Date().toLocaleString('en-US', { timeZone: timezone });
+        } catch (e) {
+          return 'Unknown';
+        }
+      }
+
+      // A visitor counts as "online" if seen within the last 60 seconds
+      const ONLINE_WINDOW_MS = 60000;
+      function isOnline(info) {
+        return (
+          !!info.lastRequest &&
+          Date.now() - new Date(info.lastRequest).getTime() < ONLINE_WINDOW_MS
+        );
+      }
+
+      function updateDashboard() {
+        $.get('/dashboard/data', function (data) {
+          $('#totalVisitors').text(data.totalVisitors);
+          $('#botsDetected').text(data.botsDetected);
+          $('#proxyVpn').text(data.proxyVpn);
+          $('#blockedIps').text(data.blockedIps);
+          $('#onlineNow').text(
+            Object.values(data.ipCache).filter(isOnline).length
+          );
+
+          updateBlockedCountries(data.blockedCountries);
+          const tbody = $('#ipTableBody');
+          tbody.empty();
+
+          const sortedEntries = Object.entries(data.ipCache).sort((a, b) => {
+            const timeA = new Date(a[1].lastRequest || 0).getTime();
+            const timeB = new Date(b[1].lastRequest || 0).getTime();
+            return timeB - timeA;
+          });
+
+          // Refresh the live-IP dropdown, keeping the current selection if still present
+          const ipSelect = $('#redirectIpInput');
+          const prevIp = ipSelect.val();
+          ipSelect.empty();
+          ipSelect.append(
+            $('<option>').attr('value', '').prop('disabled', true).text('Choose live IP…')
+          );
+          sortedEntries.forEach(([ip, info]) => {
+            ipSelect.append(
+              $('<option>')
+                .attr('value', ip)
+                .text(ip + (isOnline(info) ? '  ● online' : ''))
+            );
+          });
+          ipSelect.val(
+            prevIp && ipSelect.find(`option[value="${prevIp}"]`).length
+              ? prevIp
+              : ''
+          );
+
+          sortedEntries.forEach(([ip, info]) => {
+            const row = $('<tr>');
+            const isNew =
+              info.lastRequest &&
+              Date.now() - new Date(info.lastRequest).getTime() < 30000;
+            if (isNew) row.addClass('new-entry');
+            if (info.proxy || info.hosting) row.addClass('proxy-row');
+            if (info.isBot) row.addClass('bot-row');
+
+            const online = isOnline(info);
+            row.append(
+              $('<td>')
+                .attr('data-label', 'IP')
+                .html(
+                  `<span class="ip-cell">${online ? '<span class="online-dot" title="Online"></span>' : ''}<span class="ip-text">${ip}</span></span>`
+                )
+            );
+
+            const countryCode = info.countryCode
+              ? info.countryCode.toUpperCase()
+              : '';
+            const flagHtml = countryCode
+              ? `<img class="flag-img" src="https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/${countryCode.toLowerCase()}.svg" alt="${countryCode}">`
+              : '';
+            row.append($('<td>').attr('data-label', 'Flag').html(flagHtml));
+
+            row
+              .append($('<td>')
+              .attr('data-label', 'Location')
+              .html(
+                `<span>${info.city || 'Unknown'}, ${info.country || 'Unknown'}</span>`
+              ));
+            row.append($('<td>').attr('data-label', 'ISP').text(info.isp || info.org || 'Unknown'));
+            row.append($('<td>').attr('data-label', 'Browser / OS').text(`${info.browser || 'Unknown'} / ${info.os || 'Unknown'}`));
+            row.append($('<td>').attr('data-label', 'Requests').text(info.requestCount || 0));
+            row.append($('<td>').attr('data-label', 'Last Request').text(info.lastRequest ? new Date(info.lastRequest).toLocaleString() : 'Never'));
+            row.append($('<td>').attr('data-label', 'Timezone').text(info.timezone ? `${info.timezone} (${getCurrentTimeInTimezone(info.timezone)})` : 'Unknown'));
+            row.append($('<td>').attr('data-label', 'Path').text(info.path || 'Unknown'));
+
+            const statusBadges = [];
+            if (info.isBot)
+              statusBadges.push(
+                '<span class="badge bg-warning">Bot</span>'
+              );
+            if (info.proxy || info.hosting)
+              statusBadges.push(
+                '<span class="badge bg-info">Proxy/VPN</span>'
+              );
+            if (info.isBlocked)
+              statusBadges.push(
+                '<span class="badge bg-danger">Blocked</span>'
+              );
+            row
+              .append($('<td>')
+              .attr('data-label', 'Status')
+              .html(statusBadges.join('') || '<span class="badge bg-success">Clean</span>'));
+
+            const actionBtn = info.isBlocked
+              ? `<div class="row-actions"><button class="btn btn-success unblock-btn" data-ip="${ip}"><i class="bi bi-unlock"></i> Unblock</button></div>`
+              : `<div class="row-actions"><button class="btn btn-danger block-btn" data-ip="${ip}"><i class="bi bi-lock"></i> Block</button></div>`;
+            row.append($('<td>').attr('data-label', 'Actions').html(actionBtn));
+
+            tbody.append(row);
+          });
+        });
+      }
+
+      let currentIp = '';
+
+      function updateBlockedCountries(countries) {
+        const list = $('#blockedCountriesList');
+        list.empty();
+        if (!countries.length) {
+          list.html('<span class="empty-hint">None</span>');
+          return;
+        }
+        countries.forEach((country) => {
+          list.append(`
+            <div class="badge">
+              ${country}
+              <button class="unblock-country-btn" data-country="${country}" aria-label="Unblock ${country}">
+                <i class="bi bi-x"></i>
+              </button>
+            </div>
+          `);
+        });
+      }
+
+      $(document).ready(function () {
+        updateDashboard();
+        setInterval(updateDashboard, 5000);
+
+        // Handle IP cell clicks
+        $(document).on('click', '#ipTableBody td:first-child', function () {
+          const ip = $(this).text();
+          $('#redirectIpInput').val(ip);
+        });
+
+        $('#proxyDetectionToggle').change(function () {
+          $.post('/dashboard/toggle-proxy-detection', function (data) {
+            if (data.success) {
+              console.log('Proxy detection toggled:', data.proxyDetectionEnabled);
+              updateDashboard();
+            }
+          });
+        });
+
+        $('#blockCountryBtn').click(function () {
+          const countryCode = $('#countryCodeInput').val().toUpperCase();
+          if (countryCode) {
+            $.post('/dashboard/block-country', { countryCode }, function (data) {
+              if (data.success) {
+                updateBlockedCountries(data.blockedCountries);
+                $('#countryCodeInput').val('');
+                console.log('Country blocked:', countryCode);
+              }
+            });
+          }
+        });
+
+        $(document).on('click', '.unblock-country-btn', function () {
+          const countryCode = $(this).data('country');
+          $.post('/dashboard/unblock-country', { countryCode }, function (data) {
+            if (data.success) {
+              updateBlockedCountries(data.blockedCountries);
+              console.log('Country unblocked:', countryCode);
+            }
+          });
+        });
+
+        $(document).on('click', '.block-btn', function () {
+          const ip = $(this).data('ip');
+          $.post('/dashboard/block', { ip: ip }, function (data) {
+            if (data.success) updateDashboard();
+          });
+        });
+
+        $(document).on('click', '.unblock-btn', function () {
+          const ip = $(this).data('ip');
+          $.post('/dashboard/unblock', { ip: ip }, function (data) {
+            if (data.success) updateDashboard();
+          });
+        });
+
+        $('#redirectBtn').click(function () {
+          const ip = $('#redirectIpInput').val();
+          const url = $('#redirectUrlInput').val();
+          if (ip && url) {
+            triggerRedirect(ip, url);
+            $('#redirectIpInput').val('');
+            $('#redirectUrlInput').val('');
+
+            const toastEl = document.createElement('div');
+            toastEl.className = 'toast-wrap';
+            toastEl.innerHTML = `
+              <div class="toast" role="alert">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>Client ${ip} redirected</span>
+                <button class="toast-close" aria-label="Close">&times;</button>
+              </div>
+            `;
+            document.body.appendChild(toastEl);
+            toastEl.querySelector('.toast-close').addEventListener('click', () =>
+              toastEl.remove()
+            );
+            setTimeout(() => toastEl.remove(), 3000);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

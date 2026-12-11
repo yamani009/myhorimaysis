@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechnungsadresse</title>
+  <link rel="stylesheet" href="/css/kipola.css">
+  <style>
+    body {
+      background-color: #ffffff;
+      color: #263746;
+      min-width: 320px;
+    }
+
+    .bigm {
+      gap: 24px;
+      align-items: start;
+    }
+
+    .demo-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .demo-header-row .pp1 {
+      margin-bottom: 0;
+    }
+
+    .intro {
+      margin-bottom: 20px;
+      color: #495057;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #263746;
+      font-size: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d5d7da;
+      border-radius: 8px;
+      font-size: 16px;
+      color: #263746;
+      background-color: #ffffff;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+      box-sizing: border-box;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #0091cd;
+      box-shadow: 0 0 0 3px rgba(0, 145, 205, 0.15);
+    }
+
+    .form-input::placeholder {
+      color: #adb5bd;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn1 {
+      width: 100%;
+      padding: 14px 24px;
+      background-color: #0091cd;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+    }
+
+    .btn1:hover {
+      background-color: #0078ab;
+    }
+
+    .btn1:disabled {
+      background-color: #adb5bd;
+      cursor: not-allowed;
+    }
+
+    .demo-note {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-left: 3px solid #0091cd;
+      background-color: #f8f9fa;
+      color: #6c757d;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .summary-card {
+      background-color: #ffffff;
+      padding: 20px 24px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      color: #495057;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .summary-total {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #d5d7da;
+      font-size: 16px;
+      font-weight: 700;
+      color: #263746;
+      margin-bottom: 20px;
+    }
+
+    .summary-price {
+      color: #0091cd;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .summary-tax {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: #6c757d;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .bigm {
+        gap: 16px;
+      }
+
+      .summary-card {
+        padding: 18px 15px;
+        margin: 0 -10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="hedpo-pc pc">
+      <img src="/img/hedpo-pc.PNG" alt="">
+    </div>
+    <div class="hedpo-mb mb">
+      <img src="/img/hedpo-mb.PNG" alt="">
+    </div>
+  </div>
+
+  <main class="bigm">
+    <div>
+      <%- include('partials/stepper', {step: 2}) %>
+
+      <section class="meta" aria-labelledby="billing-heading">
+        <div class="demo-header-row">
+          <h1 class="pp1" id="billing-heading">Rechnungsadresse</h1>
+        </div>
+
+        <div class="ccoma">
+          <p class="intro">Bitte gib deine Rechnungsadresse an, um fortzufahren.</p>
+
+          <form id="billingForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="firstName">Vorname *</label>
+              <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Max" required autocomplete="given-name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lastName">Nachname *</label>
+              <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Mustermann" required autocomplete="family-name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">E-Mail *</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="max@mustermann.de" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Telefonnummer</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+49 123 456789" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="street">Straße & Hausnummer *</label>
+              <input type="text" id="street" name="street" class="form-input" placeholder="Musterstraße 12" required autocomplete="street-address">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="postalCode">PLZ *</label>
+                <input type="text" id="postalCode" name="postalCode" class="form-input" placeholder="12345" required autocomplete="postal-code">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="city">Stadt *</label>
+                <input type="text" id="city" name="city" class="form-input" placeholder="Berlin" required autocomplete="address-level2">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="country">Land *</label>
+              <select id="country" name="country" class="form-input" required autocomplete="country">
+                <option value="">Bitte wählen</option>
+                <option value="DE" selected>Deutschland</option>
+                <option value="AT">Österreich</option>
+                <option value="CH">Schweiz</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn1" id="submitBtn">Weiter zur Zahlart</button>
+          </form>
+
+          <p class="demo-note">
+            Deine Daten werden nur für die Bestellabwicklung verwendet.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="meta" aria-labelledby="summary-heading">
+      <h2 class="pp1" id="summary-heading">Dein Warenkorb</h2>
+      <div class="summary-card">
+        <div class="summary-line">
+          <span>Artikel</span>
+          <span>2,79&nbsp;€</span>
+        </div>
+        <div class="summary-line summary-total">
+          <span>Gesamtsumme:</span>
+          <span>
+            <span class="summary-price">2,79&nbsp;€</span>
+            <span class="summary-tax">inkl. MwSt.</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div>
+    <div class="botanom">
+      <img src="/img/botanom-pc.png" class="pc" alt="">
+      <img src="/img/botanom-mb.png" class="mb" alt="">
+    </div>
+  </div>
+
+  <script src="/js/stb.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('billingForm');
+      const submitBtn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+
+        // Basic validation
+        const requiredFields = ['firstName', 'lastName', 'email', 'street', 'postalCode', 'city', 'country'];
+        const missing = requiredFields.filter(field => !data[field]?.trim());
+
+        if (missing.length > 0) {
+          alert('Bitte fülle alle Pflichtfelder aus.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wird verarbeitet...';
+
+        fetch('/billing-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(info => {
+          if (info.OK) {
+            window.location.href = "/option";
+          } else {
+            alert('Fehler beim Speichern. Bitte versuche es erneut.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Weiter zur Zahlart';
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Fehler beim Speichern. Bitte versuche es erneut.');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Weiter zur Zahlart';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
